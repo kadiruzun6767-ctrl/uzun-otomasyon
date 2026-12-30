@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uzun Otomasyon | Endüstriyel Otomasyon & Akıllı Yazılım Çözümleri</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --accent: #f97316;
+      --accent-hover: #ea580c;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: rgba(15, 23, 42, 0.95);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .brand span { color: var(--accent); }
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      margin-left: 1.25rem;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3rem 1.25rem;
+    }
+    .hero {
+      text-align: center;
+      padding: 4rem 1rem 3rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(249, 115, 22, 0.15);
+      color: var(--accent);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+    .hero p {
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 2rem;
+      font-size: 1.05rem;
+    }
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: transparent;
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .section-title {
+      font-size: 1.75rem;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+    .section-sub {
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 2.25rem;
+      font-size: 0.95rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+      color: #fff;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+    .card a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .card a:hover { text-decoration: underline; }
+    .support-box {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border: 1px solid var(--accent);
+      border-radius: 14px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      margin-top: 1rem;
+    }
+    .support-box h2 { margin-bottom: 0.75rem; }
+    .support-box p {
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 1.5rem;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 1.25rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer strong { color: var(--text); }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav">
+      <div class="brand">UZUN <span>OTOMASYON</span></div>
+      <nav class="nav-links">
+        <a href="#programlar">Programlar</a>
+        <a href="#izletiler">Bakım İzletileri</a>
+        <a href="#destek">Destek</a>
+        <a href="#iletisim">İletişim</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <span class="badge">30 Yıllık Saha Tecrübesi • Kdz. Ereğli</span>
+    <h1>Endüstriyel Otomasyon &<br>Akıllı Takip Çözümleri</h1>
+    <p>
+      PLC otomasyonu, frekans invertörü sürücü devreye alma, pano revizyonu ve günlük hayatı/işletmeleri kolaylaştıran özel web yazılımları tek çatı altında.
+    </p>
+    <div class="btn-group">
+      <a href="#programlar" class="btn btn-primary">Programları İncele</a>
+      <a href="https://wa.me/905302537578" target="_blank" class="btn btn-outline">WhatsApp'tan Ulaş</a>
+    </div>
+  </section>
+
+  <main>
+    <section id="programlar" class="container">
+      <h2 class="section-title">Yazılım & Otomasyon Ürünlerimiz</h2>
+      <p class="section-sub">Hem bireysel kullanım hem de saha ve işletme yönetimi için geliştirdiğimiz pratik sistemler.</p>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <h3>Ev & Aile Bütçe Takip</h3>
+            <p>Kişi bazlı harcama girişi, aylık otomatik arşivleme ve bulut senkronizasyonuyla tüm aile bireylerinin aynı anda kullanabildiği pratik bütçe paneli.</p>
+          </div>
+          <a href="https://kadiruzun6767-ctrl.github.io/ev-butcesi/" target="_blank">Uygulamaya Git &rarr;</a>
+        </div>
+        <div class="card">
+          <div>
+            <h3>Akıllı Kombi Kontrol (ESP32)</h3>
+            <p>Kablosuz oda termostatı ve mobil web arayüzüyle kombi kontrolü. Ev dışındayken dahi sıcaklığı anlık izleme ve ayarlama imkânı.</p>
+          </div>
+          <a href="https://kadiruzun6767-ctrl.github.io/kombi-kontrol/" target="_blank">Sistemi İncele &rarr;</a>
+        </div>
+        <div class="card">
+          <div>
+            <h3>Bakım & Onarım Takip Paneli</h3>
+            <p>Saha arıza kayıtları, malzeme/fiyat bilgi kartları, sürücü parametre arşivleri ve işletme bütçesini tek ekranda birleştiren teknik asistan.</p>
+          </div>
+          <a href="https://kadiruzun6767-ctrl.github.io/bakim-onarim-butce/" target="_blank">Panele Git &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="izletiler" class="container">
+      <h2 class="section-title">Bakım İzletileri & Saha Uygulamaları</h2>
+      <p class="section-sub">Pano revizyonu, sürücü ve PLC devreye alma çalışmalarımızdan örnekler.</p>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <h3>Sürücü & Motor Kontrol</h3>
+            <p>Delta, Siemens, ABB, Schneider ve JTE frekans invertörlerinin parametre ayarları, arıza tespiti ve devreye alma süreçleri.</p>
+          </div>
+          <span style="color: var(--muted); font-size: 0.85rem;">Video / Galeri alanı (eklenecek)</span>
+        </div>
+        <div class="card">
+          <div>
+            <h3>PLC & Pano Revizyonu</h3>
+            <p>Siemens S7-1200 PLC programlama, kompanzasyon panoları ve elektromanyetik separatör doğrultucu sistemleri.</p>
+          </div>
+          <span style="color: var(--muted); font-size: 0.85rem;">Video / Galeri alanı (eklenecek)</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="destek" class="container">
+      <div class="support-box">
+        <h2>Uzaktan Teknik Destek</h2>
+        <p>
+          Kurulu yazılımlarınız ve otomasyon panelleriniz için hızlı müdahale. RustDesk veya AnyDesk bağlantı bilgilerinizi paylaşarak destek talebi oluşturabilirsiniz.
+        </p>
+        <a href="destek.html" class="btn btn-primary">Destek Ekranını Aç</a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="iletisim">
+    <p><strong>Uzun Otomasyon</strong> — Kadir Uzun | Kdz. Ereğli, Zonguldak</p>
+    <p style="margin-top: 0.5rem;">
+      Tel: <a href="tel:+905302537578">0530 253 75 78</a> &nbsp;|&nbsp;
+      E-posta: <a href="mailto:kadiruzun67@hotmail.com">kadiruzun67@hotmail.com</a>
+    </p>
+    <p style="margin-top: 0.75rem; font-size: 0.8rem;">&copy; 2026 Uzun Otomasyon. Tüm hakları saklıdır.</p>
+  </footer>
+
+</body>
+</html>
