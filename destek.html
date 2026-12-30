@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uzaktan Destek | Uzun Otomasyon</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --accent: #f97316;
+      --accent-hover: #ea580c;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: rgba(15, 23, 42, 0.96);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      font-size: 1.25rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-logo {
+      height: 56px;
+      width: auto;
+      max-width: 220px;
+      border-radius: 10px;
+      object-fit: contain;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      padding: 2px;
+    }
+    .brand-badge-fallback {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: #f97316;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .brand span { color: var(--accent); }
+    .back-link {
+      color: var(--text);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    .back-link:hover { border-color: var(--accent); color: var(--accent); }
+    .container {
+      max-width: 780px;
+      margin: 2.5rem auto;
+      padding: 0 1.25rem;
+    }
+    .support-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+    }
+    .support-head {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+    .support-logo {
+      width: 96px;
+      height: 96px;
+      border-radius: 16px;
+      object-fit: contain;
+      border: 2px solid var(--accent);
+      background: #0f172a;
+      padding: 4px;
+      flex-shrink: 0;
+    }
+    .support-head h1 { font-size: 1.65rem; line-height: 1.2; }
+    .support-head p { color: var(--muted); font-size: 0.95rem; }
+    .form-grid { display: grid; gap: 1rem; margin-top: 1.25rem; }
+    label { display: block; font-size: 0.9rem; margin-bottom: 0.35rem; color: var(--text); }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .btn {
+      margin-top: 0.5rem;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0.85rem 1.4rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.95rem;
+      width: 100%;
+    }
+    .btn:hover { background: var(--accent-hover); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="index.html" class="brand">
+        <img
+          src="gorseller/uzun-otomasyon-logo.jpeg"
+          data-fallbacks="gorseller/uzun-otomasyon-logo.jpg,gorseller/uzun-otomasyon-logo.png,uzun-otomasyon-logo.jpeg,uzun-otomasyon-logo.png"
+          alt="Uzun Otomasyon"
+          class="brand-logo"
+          onerror="logoFallback(this)"
+        />
+        <span>UZUN <span>OTOMASYON</span></span>
+      </a>
+      <a href="index.html" class="back-link">&larr; Ana Sayfaya Dön</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="support-card">
+      <div class="support-head">
+        <img src="gorseller/destek-logo.jpeg" alt="Uzun Elektrik Uzaktan Destek Logosu" class="support-logo" />
+        <div>
+          <h1>Uzaktan Teknik Destek</h1>
+          <p>RustDesk veya AnyDesk ID bilginizi paylaşarak hızlı destek talebi oluşturun.</p>
+        </div>
+      </div>
+
+      <form onsubmit="sendSupport(event)" class="form-grid">
+        <div>
+          <label for="name">Ad Soyad / Firma</label>
+          <input id="name" required placeholder="Örn: Mehmet Yılmaz" />
+        </div>
+        <div>
+          <label for="system">Sistem</label>
+          <select id="system">
+            <option>Akıllı Kombi Kontrol (ESP32)</option>
+            <option>Ev & Aile Bütçe Takip</option>
+            <option>Bakım & Onarım Takip Paneli</option>
+            <option>PLC / Sürücü / Pano</option>
+          </select>
+        </div>
+        <div>
+          <label for="remoteId">RustDesk / AnyDesk ID</label>
+          <input id="remoteId" placeholder="Örn: 123 456 789" />
+        </div>
+        <div>
+          <label for="note">Sorun Açıklaması</label>
+          <textarea id="note" rows="4" required placeholder="Kısaca yaşadığınız durumu yazın..."></textarea>
+        </div>
+        <button type="submit" class="btn">WhatsApp ile Destek Talebi Gönder</button>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    function sendSupport(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const system = document.getElementById('system').value;
+      const remoteId = document.getElementById('remoteId').value.trim() || "Belirtilmedi";
+      const note = document.getElementById('note').value.trim();
+      const text = `Merhaba Kadir Bey, Uzaktan Destek talebi:\nAd/Firma: ${name}\nSistem: ${system}\nUzak Masaüstü ID: ${remoteId}\nNot: ${note}`;
+      window.open("https://wa.me/905302537578?text=" + encodeURIComponent(text), "_blank");
+    }
+    function logoFallback(img) {
+      const list = (img.dataset.fallbacks || "").split(",").filter(Boolean);
+      const idx = Number(img.dataset.fbIdx || 0);
+      if (idx < list.length) {
+        img.dataset.fbIdx = String(idx + 1);
+        img.src = list[idx];
+        return;
+      }
+      img.onerror = null;
+      img.replaceWith(Object.assign(document.createElement("span"), {
+        className: "brand-badge-fallback",
+        textContent: "UO"
+      }));
+    }
+  </script>
+</body>
+</html>
