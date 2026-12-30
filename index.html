@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Uzaktan Destek | Uzun Otomasyon</title>
+  <title>Uzun Otomasyon | Endüstriyel Otomasyon & Akıllı Ev Sistemleri</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -13,6 +13,10 @@
       --text: #f8fafc;
       --muted: #94a3b8;
       --border: #334155;
+      --home-bg: rgba(34, 197, 94, 0.15);
+      --home-text: #4ade80;
+      --ind-bg: rgba(56, 189, 248, 0.15);
+      --ind-text: #38bdf8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -29,26 +33,27 @@
       z-index: 100;
     }
     .nav {
-      max-width: 960px;
+      max-width: 1100px;
       margin: 0 auto;
       padding: 0.75rem 1.25rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
       flex-wrap: wrap;
+      gap: 0.75rem;
     }
     .brand {
       display: flex;
       align-items: center;
       gap: 0.85rem;
-      font-size: 1.25rem;
+      font-size: 1.3rem;
       font-weight: 700;
+      letter-spacing: 0.5px;
       text-decoration: none;
       color: var(--text);
     }
     .brand-logo {
-      height: 56px;
+      height: 58px;
       width: auto;
       max-width: 220px;
       border-radius: 10px;
@@ -56,6 +61,7 @@
       border: 1px solid var(--border);
       background: #0f172a;
       padding: 2px;
+      flex-shrink: 0;
     }
     .brand-badge-fallback {
       display: inline-flex;
@@ -71,72 +77,224 @@
       flex-shrink: 0;
     }
     .brand span { color: var(--accent); }
-    .back-link {
+    .nav-links a {
       color: var(--text);
       text-decoration: none;
-      border: 1px solid var(--border);
-      padding: 0.45rem 0.9rem;
-      border-radius: 8px;
-      font-size: 0.9rem;
+      margin-left: 1.25rem;
+      font-size: 0.95rem;
+      transition: color 0.2s;
     }
-    .back-link:hover { border-color: var(--accent); color: var(--accent); }
+    .nav-links a:hover { color: var(--accent); }
     .container {
-      max-width: 780px;
-      margin: 2.5rem auto;
-      padding: 0 1.25rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3rem 1.25rem;
     }
-    .support-card {
+    .hero {
+      text-align: center;
+      padding: 4rem 1rem 3rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(249, 115, 22, 0.15);
+      color: var(--accent);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+    .hero p {
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 2rem;
+      font-size: 1.05rem;
+    }
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: transparent;
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .section-title {
+      font-size: 1.75rem;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+    .section-sub {
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 2.25rem;
+      font-size: 0.95rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 2rem;
+      border-radius: 12px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
-    .support-head {
+    .card-header {
       display: flex;
       align-items: center;
       gap: 1rem;
-      margin-bottom: 1.25rem;
-      flex-wrap: wrap;
+      margin-bottom: 1rem;
     }
-    .support-logo {
-      width: 96px;
-      height: 96px;
-      border-radius: 16px;
+    .card-logo {
+      width: 76px;
+      height: 76px;
+      border-radius: 14px;
       object-fit: contain;
-      border: 2px solid var(--accent);
+      border: 1px solid var(--border);
       background: #0f172a;
       padding: 4px;
       flex-shrink: 0;
     }
-    .support-head h1 { font-size: 1.65rem; line-height: 1.2; }
-    .support-head p { color: var(--muted); font-size: 0.95rem; }
-    .form-grid { display: grid; gap: 1rem; margin-top: 1.25rem; }
-    label { display: block; font-size: 0.9rem; margin-bottom: 0.35rem; color: var(--text); }
-    input, select, textarea {
-      width: 100%;
-      padding: 0.75rem 0.9rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #0f172a;
-      color: var(--text);
-      font-size: 0.95rem;
+    .card-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.35rem;
     }
-    .btn {
-      margin-top: 0.5rem;
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 0.85rem 1.4rem;
+    .tag-home { background: var(--home-bg); color: var(--home-text); }
+    .tag-ind { background: var(--ind-bg); color: var(--ind-text); }
+    .card h3 { font-size: 1.2rem; color: #fff; line-height: 1.3; }
+    .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
+    .demo-btn {
+      background: transparent;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 0.55rem 1rem;
       border-radius: 8px;
       font-weight: 600;
       cursor: pointer;
-      font-size: 0.95rem;
-      width: 100%;
+      width: fit-content;
+      transition: all 0.2s;
     }
-    .btn:hover { background: var(--accent-hover); }
+    .demo-btn:hover { background: var(--accent); color: #fff; }
+    .support-box {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border: 1px solid var(--accent);
+      border-radius: 14px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      margin-top: 1rem;
+    }
+    .support-logo {
+      width: 104px;
+      height: 104px;
+      border-radius: 18px;
+      object-fit: contain;
+      margin: 0 auto 1rem;
+      display: block;
+      border: 2px solid var(--accent);
+      background: #0f172a;
+      padding: 6px;
+    }
+    .support-box h2 { margin-bottom: 0.75rem; }
+    .support-box p { color: var(--muted); max-width: 600px; margin: 0 auto 1.5rem; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 1.25rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer strong { color: var(--text); }
+    footer a { color: var(--accent); text-decoration: none; }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.85);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal-box {
+      background: var(--card);
+      border: 1px solid var(--accent);
+      border-radius: 14px;
+      max-width: 480px;
+      width: 100%;
+      padding: 1.5rem;
+      position: relative;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    }
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+    .modal-close:hover { color: #fff; }
+    .mock-screen {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      margin: 1rem 0 1.25rem;
+    }
+    .mock-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #1e293b;
+      font-size: 0.9rem;
+    }
+    .mock-row:last-child { border-bottom: none; }
+    .temp-display {
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 0.5rem 0;
+    }
   </style>
 </head>
 <body>
+
   <header>
     <div class="nav">
       <a href="index.html" class="brand">
@@ -149,56 +307,178 @@
         />
         <span>UZUN <span>OTOMASYON</span></span>
       </a>
-      <a href="index.html" class="back-link">&larr; Ana Sayfaya Dön</a>
+      <nav class="nav-links">
+        <a href="#programlar">Çözümler</a>
+        <a href="#izletiler">Bakım İzletileri</a>
+        <a href="destek.html">Destek</a>
+        <a href="#iletisim">İletişim</a>
+      </nav>
     </div>
   </header>
 
-  <main class="container">
-    <div class="support-card">
-      <div class="support-head">
-        <img src="gorseller/destek-logo.jpeg" alt="Uzun Elektrik Uzaktan Destek Logosu" class="support-logo" />
-        <div>
-          <h1>Uzaktan Teknik Destek</h1>
-          <p>RustDesk veya AnyDesk ID bilginizi paylaşarak hızlı destek talebi oluşturun.</p>
+  <section class="hero">
+    <span class="badge">30 Yıllık Saha Tecrübesi • Kdz. Ereğli</span>
+    <h1>Endüstriyel Otomasyon &<br>Akıllı Ev Sistemleri</h1>
+    <p>
+      Evleriniz için kablosuz akıllı kombi kontrolü ve pratik aile bütçe takibinden; işletmeler için PLC otomasyonu, sürücü devreye alma ve pano revizyonuna kadar güvenilir çözümler tek çatı altında.
+    </p>
+    <div class="btn-group">
+      <a href="#programlar" class="btn btn-primary">Çözümleri İncele</a>
+      <a href="https://wa.me/905302537578" target="_blank" class="btn btn-outline">WhatsApp'tan Ulaş</a>
+    </div>
+  </section>
+
+  <main>
+    <section id="programlar" class="container">
+      <h2 class="section-title">Yazılım & Otomasyon Çözümlerimiz</h2>
+      <p class="section-sub">Hem ev ve bireysel kullanım hem de saha ve işletme yönetimi için geliştirdiğimiz özel sistemlerin örnek görünümleri.</p>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <div class="card-header">
+              <img src="gorseller/ev-butcesi-logo.jpeg" alt="Ev Bütçesi Logosu" class="card-logo" />
+              <div>
+                <span class="card-tag tag-home">Ev & Bireysel</span>
+                <h3>Ev & Aile Bütçe Takip</h3>
+              </div>
+            </div>
+            <p>Kişi bazlı harcama girişi, aylık otomatik arşivleme ve bulut senkronizasyonuyla tüm aile bireylerinin aynı anda kullanabildiği pratik bütçe paneli.</p>
+          </div>
+          <button class="demo-btn" onclick="openDemo('butce')">Örnek Ekranı Gör &rarr;</button>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-header">
+              <img src="gorseller/kombi-logo.jpeg" alt="Kombi Kontrol Logosu" class="card-logo" />
+              <div>
+                <span class="card-tag tag-home">Ev & Bireysel</span>
+                <h3>Akıllı Kombi Kontrol (ESP32)</h3>
+              </div>
+            </div>
+            <p>Kablosuz oda termostatı ve mobil web arayüzüyle kombi kontrolü. Ev dışındayken dahi sıcaklığı anlık izleme ve ayarlama imkânı.</p>
+          </div>
+          <button class="demo-btn" onclick="openDemo('kombi')">Örnek Ekranı Gör &rarr;</button>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-header">
+              <img src="gorseller/bakim-logo.jpeg" alt="Uzun Elektrik Bakım & Bütçe Logosu" class="card-logo" />
+              <div>
+                <span class="card-tag tag-ind">İşletme & Saha</span>
+                <h3>Bakım & Onarım Takip Paneli</h3>
+              </div>
+            </div>
+            <p>Saha arıza kayıtları, malzeme/fiyat bilgi kartları, sürücü parametre arşivleri ve işletme bütçesini tek ekranda birleştiren teknik asistan.</p>
+          </div>
+          <button class="demo-btn" onclick="openDemo('bakim')">Örnek Ekranı Gör &rarr;</button>
         </div>
       </div>
+    </section>
 
-      <form onsubmit="sendSupport(event)" class="form-grid">
-        <div>
-          <label for="name">Ad Soyad / Firma</label>
-          <input id="name" required placeholder="Örn: Mehmet Yılmaz" />
+    <section id="izletiler" class="container">
+      <h2 class="section-title">Bakım İzletileri & Saha Uygulamaları</h2>
+      <p class="section-sub">Pano revizyonu, sürücü ve PLC devreye alma çalışmalarımızdan örnekler.</p>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <span class="card-tag tag-ind" style="margin-bottom:0.85rem;">Endüstriyel</span>
+            <h3>Sürücü & Motor Kontrol</h3>
+            <p>Delta, Siemens, ABB, Schneider ve JTE frekans invertörlerinin parametre ayarları, arıza tespiti ve devreye alma süreçleri.</p>
+          </div>
+          <span style="color: var(--muted); font-size: 0.85rem;">Video / Galeri alanı (eklenecek)</span>
         </div>
-        <div>
-          <label for="system">Sistem</label>
-          <select id="system">
-            <option>Akıllı Kombi Kontrol (ESP32)</option>
-            <option>Ev & Aile Bütçe Takip</option>
-            <option>Bakım & Onarım Takip Paneli</option>
-            <option>PLC / Sürücü / Pano</option>
-          </select>
+        <div class="card">
+          <div>
+            <span class="card-tag tag-ind" style="margin-bottom:0.85rem;">Endüstriyel</span>
+            <h3>PLC & Pano Revizyonu</h3>
+            <p>Siemens S7-1200 PLC programlama, kompanzasyon panoları ve elektromanyetik separatör doğrultucu sistemleri.</p>
+          </div>
+          <span style="color: var(--muted); font-size: 0.85rem;">Video / Galeri alanı (eklenecek)</span>
         </div>
-        <div>
-          <label for="remoteId">RustDesk / AnyDesk ID</label>
-          <input id="remoteId" placeholder="Örn: 123 456 789" />
-        </div>
-        <div>
-          <label for="note">Sorun Açıklaması</label>
-          <textarea id="note" rows="4" required placeholder="Kısaca yaşadığınız durumu yazın..."></textarea>
-        </div>
-        <button type="submit" class="btn">WhatsApp ile Destek Talebi Gönder</button>
-      </form>
-    </div>
+      </div>
+    </section>
+
+    <section id="destek" class="container">
+      <div class="support-box">
+        <img src="gorseller/destek-logo.jpeg" alt="Uzun Elektrik Uzaktan Destek Logosu" class="support-logo" />
+        <h2>Uzaktan Teknik Destek</h2>
+        <p>
+          Kurulu yazılımlarınız, akıllı ev sistemleriniz ve otomasyon panelleriniz için hızlı müdahale. RustDesk veya AnyDesk bağlantı bilgilerinizi paylaşarak destek talebi oluşturabilirsiniz.
+        </p>
+        <a href="destek.html" class="btn btn-primary">Destek Ekranını Aç</a>
+      </div>
+    </section>
   </main>
 
+  <footer id="iletisim">
+    <p><strong>Uzun Otomasyon</strong> — Kadir Uzun | Kdz. Ereğli, Zonguldak</p>
+    <p style="margin-top: 0.5rem;">
+      Tel: <a href="tel:+905302537578">0530 253 75 78</a> &nbsp;|&nbsp;
+      E-posta: <a href="mailto:kadiruzun67@hotmail.com">kadiruzun67@hotmail.com</a>
+    </p>
+    <p style="margin-top: 0.75rem; font-size: 0.8rem;">&copy; 2026 Uzun Otomasyon. Tüm hakları saklıdır.</p>
+  </footer>
+
+  <div id="demoModal" class="modal-overlay" onclick="if(event.target===this) closeDemo()">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeDemo()">&times;</button>
+      <h3 id="modalTitle" style="margin-bottom: 0.25rem;"></h3>
+      <p id="modalSub" style="color: var(--muted); font-size: 0.85rem;"></p>
+      <div id="modalContent" class="mock-screen"></div>
+      <a id="modalWa" href="#" target="_blank" class="btn btn-primary" style="width:100%; text-align:center;">WhatsApp'tan Bilgi & Kurulum İste</a>
+    </div>
+  </div>
+
   <script>
-    function sendSupport(e) {
-      e.preventDefault();
-      const name = document.getElementById('name').value.trim();
-      const system = document.getElementById('system').value;
-      const remoteId = document.getElementById('remoteId').value.trim() || "Belirtilmedi";
-      const note = document.getElementById('note').value.trim();
-      const text = `Merhaba Kadir Bey, Uzaktan Destek talebi:\nAd/Firma: ${name}\nSistem: ${system}\nUzak Masaüstü ID: ${remoteId}\nNot: ${note}`;
-      window.open("https://wa.me/905302537578?text=" + encodeURIComponent(text), "_blank");
+    const demos = {
+      butce: {
+        title: "Ev & Aile Bütçe Takip (Örnek Görünüm)",
+        sub: "Temsili verilerdir. Tüm aile bireyleri kendi telefonundan anlık giriş yapabilir.",
+        html: `
+          <div class="mock-row"><span><strong>Market & Gıda</strong> (Örnek Kişi 1)</span><span style="color:#f87171;">-1.250 TL</span></div>
+          <div class="mock-row"><span><strong>Elektrik / Doğalgaz</strong> (Örnek Kişi 2)</span><span style="color:#f87171;">-890 TL</span></div>
+          <div class="mock-row"><span><strong>Aylık Gelir Girişi</strong></span><span style="color:#4ade80;">+35.000 TL</span></div>
+          <div class="mock-row" style="margin-top:0.5rem; font-weight:700;"><span>Kalan Bütçe</span><span style="color:#4ade80;">32.860 TL</span></div>
+        `,
+        wa: "Merhaba Kadir Bey, Ev & Aile Bütçe Takip sistemi hakkında bilgi almak istiyorum."
+      },
+      kombi: {
+        title: "Akıllı Kombi Kontrol (Örnek Görünüm)",
+        sub: "ESP32 tabanlı kablosuz oda termostatı ve uzaktan kontrol paneli önizlemesi.",
+        html: `
+          <div style="text-align:center; color:#94a3b8; font-size:0.85rem;">Oda Sıcaklığı</div>
+          <div class="temp-display">22.5°C</div>
+          <div class="mock-row"><span>Hedef Sıcaklık</span><span style="color:#f97316; font-weight:700;">23.0°C</span></div>
+          <div class="mock-row"><span>Kombi Durumu</span><span style="color:#4ade80; font-weight:700;">● ÇALIŞIYOR</span></div>
+          <div class="mock-row"><span>Bağlantı</span><span>Wi-Fi / Mobil Erişim Aktif</span></div>
+        `,
+        wa: "Merhaba Kadir Bey, Akıllı Kombi Kontrol (ESP32) sistemi hakkında bilgi ve fiyat almak istiyorum."
+      },
+      bakim: {
+        title: "Bakım & Onarım Takip Paneli (Örnek Görünüm)",
+        sub: "Arıza kayıtları, malzeme/fiyat bilgi kartları ve sürücü parametre arşivi.",
+        html: `
+          <div class="mock-row"><span><strong>22 kW Sürücü</strong> (Fren Direnci)</span><span style="color:#38bdf8;">7.5 Ω</span></div>
+          <div class="mock-row"><span><strong>Son Arıza Kaydı</strong></span><span style="color:#fbbf24;">Aşırı Akım (OC)</span></div>
+          <div class="mock-row"><span><strong>Kayıtlı Malzeme Kartı</strong></span><span>24 Adet</span></div>
+          <div class="mock-row"><span><strong>Durum</strong></span><span style="color:#4ade80;">Devrede / Çözüldü</span></div>
+        `,
+        wa: "Merhaba Kadir Bey, Bakım & Onarım Takip Paneli hakkında bilgi ve demo almak istiyorum."
+      }
+    };
+
+    function openDemo(key) {
+      const d = demos[key];
+      document.getElementById('modalTitle').textContent = d.title;
+      document.getElementById('modalSub').textContent = d.sub;
+      document.getElementById('modalContent').innerHTML = d.html;
+      document.getElementById('modalWa').href = "https://wa.me/905302537578?text=" + encodeURIComponent(d.wa);
+      document.getElementById('demoModal').classList.add('active');
+    }
+    function closeDemo() {
+      document.getElementById('demoModal').classList.remove('active');
     }
     function logoFallback(img) {
       const list = (img.dataset.fallbacks || "").split(",").filter(Boolean);
@@ -215,5 +495,6 @@
       }));
     }
   </script>
+
 </body>
 </html>
