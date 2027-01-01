@@ -135,11 +135,16 @@
       padding: 3rem 1.25rem;
     }
     .hero {
-      text-align: center;
-      padding: 4rem 1rem 3rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .badge {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 4rem 1rem 3rem;
+  border-bottom: 1px solid var(--border);
+  background:
+    linear-gradient(120deg, rgba(11, 22, 40, 0.88) 0%, rgba(19, 41, 75, 0.78) 55%, rgba(15, 29, 53, 0.88) 100%),
+    url("gorseller/hero-bg.jpg") center / cover no-repeat;
+     }
+   .badge {
       display: inline-block;
       background: rgba(249, 115, 22, 0.15);
       color: var(--accent);
