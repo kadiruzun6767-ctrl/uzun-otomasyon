@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Uzun Otomasyon — Yazılım & Akıllı Kontrol Sistemleri</title>
+  <link rel="icon" href="https://kadiruzun6767-ctrl.github.io/ev-butcesi/uzun-otomasyon-logo.png" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-light: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #0284c7;
+      --primary-hover: #0369a1;
+      --accent: #f59e0b;
+      --success: #16a34a;
+      --danger: #ef4444;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.55; padding-bottom: 40px; }
+    .container { max-width: 900px; margin: 0 auto; padding: 16px; }
+    .announcement {
+      background: linear-gradient(90deg, rgba(245,158,11,0.2), rgba(2,132,199,0.2));
+      border: 1px solid var(--accent);
+      color: #fde68a;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    header {
+      text-align: center;
+      padding: 28px 16px 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    header img { width: 104px; height: 104px; object-fit: contain; border-radius: 20px; margin-bottom: 12px; }
+    header h1 { font-size: 1.75rem; letter-spacing: 0.4px; margin-bottom: 6px; }
+    header p { color: var(--muted); font-size: 0.98rem; max-width: 600px; margin: 0 auto 18px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 18px; border-radius: 10px; border: none; font-size: 0.95rem;
+      font-weight: 600; cursor: pointer; text-decoration: none;
+      background: var(--primary); color: white; transition: 0.2s;
+    }
+    .btn:hover { background: var(--primary-hover); }
+    .btn-wa { background: var(--success); color: white; }
+    .btn-secondary { background: var(--card-light); color: var(--text); }
+    .btn-danger { background: var(--danger); color: white; }
+    .btn-sm { padding: 7px 12px; font-size: 0.82rem; }
+    .btn-block { width: 100%; }
+    .section-title { font-size: 1.25rem; margin: 26px 0 14px; display: flex; align-items: center; gap: 8px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .card h3 { font-size: 1.15rem; margin-bottom: 8px; color: #38bdf8; }
+    .card .badge {
+      display: inline-block; font-size: 0.72rem; padding: 3px 9px; border-radius: 999px;
+      background: var(--card-light); color: #fde68a; font-weight: 600; margin-bottom: 10px; width: fit-content;
+    }
+    .card p { font-size: 0.9rem; color: #cbd5e1; white-space: pre-line; margin-bottom: 16px; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .media-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .media-card img { width: 100%; height: 220px; object-fit: cover; display: block; background: #0b1120; }
+    .media-card .video-wrap { position: relative; padding-bottom: 56.25%; height: 0; background: #000; }
+    .media-card .video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .media-body { padding: 14px; }
+    .media-body h4 { font-size: 1rem; margin-bottom: 4px; }
+    .media-body p { font-size: 0.85rem; color: var(--muted); }
+    footer {
+      text-align: center; margin-top: 40px; padding-top: 20px;
+      border-top: 1px solid var(--border); font-size: 0.82rem; color: var(--muted);
+    }
+    .admin-link { background: transparent; border: none; color: #64748b; cursor: pointer; font-size: 0.78rem; margin-top: 8px; text-decoration: underline; }
+    .hidden { display: none !important; }
+    input, textarea, select {
+      width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: #0f172a; color: var(--text); margin-bottom: 10px; font-size: 0.93rem;
+    }
+    textarea { min-height: 90px; resize: vertical; }
+    label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+    .admin-box {
+      background: #111827; border: 2px solid var(--primary); border-radius: 16px;
+      padding: 20px; margin-top: 26px;
+    }
+    .admin-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.85rem;
+    }
+    .admin-item:last-child { border-bottom: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- ÜST DUYURU ŞERİDİ -->
+    <div id="announcementBar" class="announcement hidden"></div>
+
+    <!-- ÜST BAŞLIK & LOGO -->
+    <header>
+      <img src="https://kadiruzun6767-ctrl.github.io/ev-butcesi/uzun-otomasyon-logo.png" />
+      <h1>Uzun Otomasyon</h1>
+      <p>Kdz. Ereğli • Akıllı bütçe yazılımları, saha bakım asistanları ve uzaktan kombi kontrol sistemleri.</p>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <a class="btn btn-wa" href="https://wa.me/905302537578?text=Merhaba%2C%20Uzun%20Otomasyon%20hizmetleri%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank">💬 WhatsApp: 0530 253 75 78</a>
+      </div>
+    </header>
+
+    <!-- HİZMET & UYGULAMA KARTLARI -->
+    <h2 class="section-title">🚀 Uygulamalar & Hizmetler</h2>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <span class="badge">14 Gün Ücretsiz Deneme</span>
+          <h3>💰 Ev Bütçesi</h3>
+          <p id="descEv">Gelir, gider ve yatırımlarınızı bulutta güvenle takip edin.
+• Fatura günü günde 2 kez sesli uyarı
+• Sesli komut ile hızlı işlem ekleme
+• Çoklu cihaz anlık senkronizasyon
+• Aylık ve yıllık esnek abonelik</p>
+        </div>
+        <a class="btn btn-block" href="https://kadiruzun6767-ctrl.github.io/ev-butcesi-genel/" target="_blank">Uygulamaya Git →</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="badge">Saha & Bakım Aracı</span>
+          <h3>🔧 Bakım Onarım — Bütçe</h3>
+          <p id="descBakim">Elektrik ve bakım ekipleri için bütçe, arıza kaydı ve saha asistanı.
+• Malzeme & bütçe takibi
+• Arıza geçmişi ve hızlı kayıt
+• Mobil uyumlu pratik kullanım</p>
+        </div>
+        <a class="btn btn-block btn-secondary" href="https://kadiruzun6767-ctrl.github.io/bakim-onarim-butce/" target="_blank">Uygulamayı Aç →</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="badge">Kurulumlu Hizmet</span>
+          <h3>🔥 Kombi Kontrol</h3>
+          <p id="descKombi">Telefonunuzdan kombinizi uzaktan kontrol edin. ESP32 tabanlı kablosuz sistem, keşif ve yerinde montaj dahil kurulumlu hizmet olarak sunulur.</p>
+        </div>
+        <a class="btn btn-block btn-wa" href="https://wa.me/905302537578?text=Merhaba%2C%20Kombi%20Kontrol%20kurulum%20hizmeti%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank">💬 Kurulum & Fiyat Bilgisi</a>
+      </div>
+    </div>
+
+    <!-- REFERANS / KURULUM GALERİSİ (FOTOĞRAF & VİDEO) -->
+    <div id="gallerySection" class="hidden">
+      <h2 class="section-title">📸 Kurulumlar & Videolar</h2>
+      <div id="galleryGrid" class="gallery-grid"></div>
+    </div>
+
+    <!-- YÖNETİCİ GİRİŞİ (SADECE ADMİN TIKLAR) -->
+    <div id="adminLoginBox" class="admin-box hidden">
+      <h3 style="margin-bottom:10px;">🛡️ Site Yönetici Girişi</h3>
+      <label>Yönetici E-posta</label>
+      <input type="email" id="adminEmail" placeholder="kadiruzun6767@gmail.com" />
+      <label>Şifre</label>
+      <input type="password" id="adminPass" placeholder="••••••" />
+      <div style="display:flex; gap:8px;">
+        <button id="adminLoginBtn" class="btn">Giriş Yap</button>
+        <button class="btn btn-secondary" onclick="document.getElementById('adminLoginBox').classList.add('hidden')">Kapat</button>
+      </div>
+      <p id="adminAuthErr" style="color:#f87171; font-size:0.84rem; margin-top:8px;"></p>
+    </div>
+
+    <!-- YÖNETİCİ PANELİ -->
+    <div id="adminPanel" class="admin-box hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
+        <h3>🛡️ Site İçerik & Galeri Yönetimi</h3>
+        <button id="adminLogoutBtn" class="btn btn-danger btn-sm">Çıkış Yap</button>
+      </div>
+
+      <label>Üst Duyuru / Kampanya Metni (Boş bırakılırsa gizlenir)</label>
+      <input type="text" id="editAnnouncement" placeholder="Örn: Ev Bütçesi'ne sesli komut ve fatura hatırlatma eklendi!" />
+
+      <label>Ev Bütçesi — Açıklama & Özellikler</label>
+      <textarea id="editEv"></textarea>
+
+      <label>Bakım Onarım — Bütçe Açıklama</label>
+      <textarea id="editBakim"></textarea>
+
+      <label>Kombi Kontrol — Açıklama</label>
+      <textarea id="editKombi"></textarea>
+
+      <button id="saveTextsBtn" class="btn btn-block" style="margin-bottom:22px;">💾 Yazıları Kaydet & Yayınla</button>
+
+      <hr style="border:none; border-top:1px solid var(--border); margin:18px 0;" />
+
+      <h4 style="margin-bottom:10px;">➕ Yeni Fotoğraf veya YouTube Videosu Ekle</h4>
+      <label>Tür</label>
+      <select id="mediaType">
+        <option value="youtube">YouTube Videosu (3–5 dk kurulum videosu)</option>
+        <option value="image">Fotoğraf / Görsel Linki</option>
+      </select>
+      <label>Başlık</label>
+      <input type="text" id="mediaTitle" placeholder="Örn: Kdz. Ereğli Kombi Kontrol Kurulumu" />
+      <label>Kısa Açıklama</label>
+      <input type="text" id="mediaDesc" placeholder="Örn: Bosch Condens 2500 W uzaktan kontrol testi" />
+      <label>Link (YouTube linki veya Görsel URL)</label>
+      <input type="text" id="mediaUrl" placeholder="https://www.youtube.com/watch?v=... veya https://..." />
+      <button id="addMediaBtn" class="btn btn-wa btn-block" style="margin-bottom:16px;">📤 Galeriye Ekle & Yayınla</button>
+
+      <h4 style="margin-bottom:8px;">Mevcut Galeri İçerikleri</h4>
+      <div id="adminMediaList"><small style="color:#94a3b8">Henüz içerik yok.</small></div>
+    </div>
+
+    <footer>
+      <p>© 2027 Uzun Otomasyon • Kdz. Ereğli, Zonguldak</p>
+      <button class="admin-link" id="openAdminBtn">🛡️ Yönetici</button>
+    </footer>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getDatabase, ref, set, push, remove, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCiR81RRHqMsJcbwGI2md1d9g5gx7uPVdo",
+      authDomain: "ev-butcesi-genel.firebaseapp.com",
+      databaseURL: "https://ev-butcesi-genel-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "ev-butcesi-genel",
+      storageBucket: "ev-butcesi-genel.firebasestorage.app",
+      messagingSenderId: "1087409608260",
+      appId: "1:1087409608260:web:40a3dcd08cc2b9f2434e11"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+    const ADMIN_EMAIL = "kadiruzun6767@gmail.com";
+    const $ = (id) => document.getElementById(id);
+
+    function toYoutubeEmbed(url) {
+      try {
+        if (url.includes("youtu.be/")) {
+          const id = url.split("youtu.be/")[1].split(/[?&]/)[0];
+          return `https://www.youtube.com/embed/${id}`;
+        }
+        if (url.includes("youtube.com/shorts/")) {
+          const id = url.split("youtube.com/shorts/")[1].split(/[?&]/)[0];
+          return `https://www.youtube.com/embed/${id}`;
+        }
+        const u = new URL(url);
+        const v = u.searchParams.get("v");
+        if (v) return `https://www.youtube.com/embed/${v}`;
+        if (url.includes("/embed/")) return url;
+      } catch (e) {}
+      return url;
+    }
+
+    // Site içeriklerini herkese canlı oku
+    onValue(ref(db, "site_icerik/texts"), (snap) => {
+      const t = snap.val();
+      if (!t) {
+        $("editEv").value = $("descEv").textContent;
+        $("editBakim").value = $("descBakim").textContent;
+        $("editKombi").value = $("descKombi").textContent;
+        return;
+      }
+      if (t.announcement && t.announcement.trim()) {
+        $("announcementBar").textContent = t.announcement;
+        $("announcementBar").classList.remove("hidden");
+      } else {
+        $("announcementBar").classList.add("hidden");
+      }
+      if (t.ev) $("descEv").textContent = t.ev;
+      if (t.bakim) $("descBakim").textContent = t.bakim;
+      if (t.kombi) $("descKombi").textContent = t.kombi;
+
+      $("editAnnouncement").value = t.announcement || "";
+      $("editEv").value = t.ev || $("descEv").textContent;
+      $("editBakim").value = t.bakim || $("descBakim").textContent;
+      $("editKombi").value = t.kombi || $("descKombi").textContent;
+    });
+
+    // Galeri (Fotoğraf & YouTube video)
+    onValue(ref(db, "site_icerik/gallery"), (snap) => {
+      const data = snap.val() || {};
+      const entries = Object.entries(data).sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0));
+      const grid = $("galleryGrid");
+      const adminList = $("adminMediaList");
+      grid.innerHTML = "";
+      adminList.innerHTML = "";
+
+      if (entries.length === 0) {
+        $("gallerySection").classList.add("hidden");
+        adminList.innerHTML = "<small style='color:#94a3b8'>Henüz içerik yok.</small>";
+        return;
+      }
+
+      $("gallerySection").classList.remove("hidden");
+      entries.forEach(([id, item]) => {
+        const card = document.createElement("div");
+        card.className = "media-card";
+        const mediaHtml = item.type === "youtube"
+          ? `<div class="video-wrap"><iframe src="${toYoutubeEmbed(item.url)}" allowfullscreen></iframe></div>`
+          : `<img src="${item.url}" alt="${item.title || ""}" />`;
+        card.innerHTML = `
+          ${mediaHtml}
+          <div class="media-body">
+            <h4>${item.title || ""}</h4>
+            <p>${item.desc || ""}</p>
+          </div>
+        `;
+        grid.appendChild(card);
+
+        const row = document.createElement("div");
+        row.className = "admin-item";
+        row.innerHTML = `
+          <span>${item.type === "youtube" ? "🎥" : "🖼️"} <strong>${item.title || "Başlıksız"}</strong></span>
+          <button class="btn btn-danger btn-sm">Sil</button>
+        `;
+        row.querySelector("button").onclick = () => {
+          if (confirm("Bu içeriği galeriden silmek istiyor musun?")) {
+            remove(ref(db, `site_icerik/gallery/${id}`));
+          }
+        };
+        adminList.appendChild(row);
+      });
+    });
+
+    // Yönetici Giriş / Çıkış
+    $("openAdminBtn").onclick = () => {
+      if (auth.currentUser && (auth.currentUser.email || "").toLowerCase() === ADMIN_EMAIL) {
+        $("adminPanel").classList.toggle("hidden");
+      } else {
+        $("adminLoginBox").classList.remove("hidden");
+        $("adminLoginBox").scrollIntoView({ behavior: "smooth" });
+      }
+    };
+
+    $("adminLoginBtn").onclick = async () => {
+      $("adminAuthErr").textContent = "";
+      try {
+        const cred = await signInWithEmailAndPassword(auth, $("adminEmail").value.trim(), $("adminPass").value);
+        if ((cred.user.email || "").toLowerCase() !== ADMIN_EMAIL) {
+          await signOut(auth);
+          $("adminAuthErr").textContent = "Bu hesap yönetici yetkisine sahip değil.";
+          return;
+        }
+        $("adminLoginBox").classList.add("hidden");
+      } catch (e) {
+        $("adminAuthErr").textContent = "Giriş başarısız: " + e.message;
+      }
+    };
+
+    $("adminLogoutBtn").onclick = () => signOut(auth);
+
+    onAuthStateChanged(auth, (user) => {
+      const isAdmin = user && (user.email || "").toLowerCase() === ADMIN_EMAIL;
+      $("adminPanel").classList.toggle("hidden", !isAdmin);
+    });
+
+    // Yazıları kaydet
+    $("saveTextsBtn").onclick = async () => {
+      await set(ref(db, "site_icerik/texts"), {
+        announcement: $("editAnnouncement").value.trim(),
+        ev: $("editEv").value.trim(),
+        bakim: $("editBakim").value.trim(),
+        kombi: $("editKombi").value.trim(),
+        updatedAt: Date.now()
+      });
+      alert("Site yazıları güncellendi ve yayına alındı!");
+    };
+
+    // Fotoğraf / Video ekle
+    $("addMediaBtn").onclick = async () => {
+      const title = $("mediaTitle").value.trim();
+      const desc = $("mediaDesc").value.trim();
+      const url = $("mediaUrl").value.trim();
+      if (!url) return alert("Lütfen fotoğraf veya YouTube video linkini yapıştırın.");
+      await push(ref(db, "site_icerik/gallery"), {
+        type: $("mediaType").value,
+        title, desc, url, createdAt: Date.now()
+      });
+      $("mediaTitle").value = "";
+      $("mediaDesc").value = "";
+      $("mediaUrl").value = "";
+      alert("Galeriye eklendi ve yayına alındı!");
+    };
+  </script>
+</body>
+</html>
